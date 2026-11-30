@@ -26,7 +26,7 @@ Scan the LAN or type the MAC from the sticker on the bottom. Discovery broadcast
 
 | Entity | What it is |
 |---|---|
-| `sensor.protemp_s1_ambient` | Ambient / dome temperature |
+| `sensor.protemp_s1_ambient` | Ambient / dome temperature. Above 1000 °C the sensor is missing and the entity is unavailable |
 | `sensor.protemp_s1_fan` | Fan: Offline, Slow, Fast, Paused, Stopped |
 | `sensor.protemp_s1_battery` | Battery, percent from the status frame |
 | `select.protemp_s1_mode` | Mode: Temperature, Timer, Off |

@@ -124,7 +124,7 @@ class Probe:
     """Щуп на канале S1. Тело 14 байт, сверено 29.10.2026.
 
     ambient — целое °C (ручка). t1 — измеренная, t2–t5 — участки, десятые °C.
-    Пусто на проводе: FF 00, FF 01, FF 02.
+    Пусто на проводе: FF 00, FF 01, FF 02. Выше 1000 °C тоже не показываем.
     """
 
     slot: int
@@ -145,8 +145,11 @@ def _u16(payload: bytes, offset: int) -> int:
     return int.from_bytes(payload[offset : offset + 2], "big")
 
 
+_MAX_TEMP_C = 1000
+
+
 def _celsius_int(raw: int) -> int | None:
-    if raw in _EMPTY_TEMP:
+    if raw in _EMPTY_TEMP or raw > _MAX_TEMP_C:
         return None
     return raw
 
@@ -154,7 +157,10 @@ def _celsius_int(raw: int) -> int | None:
 def _celsius_tenth(raw: int) -> float | None:
     if raw in _EMPTY_TEMP:
         return None
-    return raw / 10.0
+    value = raw / 10.0
+    if value > _MAX_TEMP_C:
+        return None
+    return value
 
 
 def parse_probe(opcode: int, payload: bytes) -> Probe | None:
